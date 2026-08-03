@@ -1,0 +1,3 @@
+# LLaVA-OneVision runtime used by the GSTEP evaluation scripts.
+-e .[llava]
+-e ./lmms-eval

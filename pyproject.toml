@@ -1,0 +1,82 @@
+[tool.black]
+line-length = 240
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gstep-video-token-pruning"
+version = "0.1.0"
+description = "GSTEP: training-free video token compression for LLaVA-OneVision, Qwen2.5-VL, and Qwen3-VL"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: Apache Software License",
+]
+
+[project.optional-dependencies]
+llava = [
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "transformers==4.57.1",
+    "accelerate==1.12.0",
+    "shortuuid",
+    "einops",
+    "einops-exts",
+    "ftfy",
+    "open-clip-torch",
+    "sentencepiece",
+    "timm",
+    "ninja>=1.11",
+]
+
+qwen = [
+    "torch==2.5.1",
+    "torchvision==0.20.1",
+    "transformers==4.57.1",
+    "accelerate==1.12.0",
+    "qwen-vl-utils==0.0.14",
+    "ninja>=1.11",
+]
+
+[project.urls]
+"Repository" = "https://github.com/yeluoy/GSTEP"
+"LLaVA-NeXT" = "https://github.com/LLaVA-VL/LLaVA-NeXT"
+"VidCom2" = "https://github.com/xuyang-liu16/VidCom2"
+
+[tool.setuptools.packages.find]
+include = ["llava*", "trl*", "token_compressor*"]
+exclude = [
+    "assets*",
+    "benchmark*",
+    "docs",
+    "dist*",
+    "playground*",
+    "scripts*",
+    "tests*",
+    "checkpoints*",
+    "project_checkpoints*",
+    "debug_checkpoints*",
+    "mlx_configs*",
+    "wandb*",
+    "notebooks*",
+]
+
+[tool.wheel]
+exclude = [
+    "assets*",
+    "benchmark*",
+    "docs",
+    "dist*",
+    "playground*",
+    "scripts*",
+    "tests*",
+    "checkpoints*",
+    "project_checkpoints*",
+    "debug_checkpoints*",
+    "mlx_configs*",
+    "wandb*",
+    "notebooks*",
+]

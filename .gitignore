@@ -1,0 +1,11 @@
+.DS_Store
+.env
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.so
+build/
+dist/
+logs/
+wandb/
+.cache/
