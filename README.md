@@ -1,8 +1,12 @@
-# GSTEP: Global Spatio-Temporal Density-Driven Visual Token Pruning for Efficient Video Large Language Models
+<h1 align="center">GSTEP: Global Spatio-Temporal Density-Driven Visual Token Pruning for Efficient Video Large Language Models</h1>
 
 <p align="center"><strong>ACM Multimedia 2026</strong></p>
 
-Official PyTorch implementation of **GSTEP**, a training-free visual-token pruning method for Video Large Language Models. GSTEP currently supports:
+<p align="center">
+  <a href="https://arxiv.org/pdf/2608.03083"><img src="https://img.shields.io/badge/arXiv-2608.03083-b31b1b.svg?logo=arxiv&logoColor=white" alt="arXiv"></a>
+</p>
+
+Official PyTorch implementation of [**GSTEP**](https://arxiv.org/pdf/2608.03083), a training-free visual-token pruning method for Video Large Language Models. GSTEP currently supports:
 
 - **LLaVA-OneVision-7B**
 - **Qwen2.5-VL-7B-Instruct**
@@ -14,7 +18,7 @@ GSTEP models a video as a continuous spatio-temporal information flow rather tha
   <img src="images/gstep_pipeline.png" alt="Overview of GSTEP" width="100%">
 </p>
 
-## Highlights
+## ✨ Highlights
 
 - **Training-free:** requires no retraining or task-specific fine-tuning.
 - **Global selection:** allocates one token budget over the complete video without hard scene or segment boundaries.
@@ -22,7 +26,7 @@ GSTEP models a video as a continuous spatio-temporal information flow rather tha
 - **Coverage-aware pruning:** density-guided farthest-point sampling balances information density and global feature-space coverage.
 - **Architecture support:** provides integrations for LLaVA-OneVision, Qwen2.5-VL, and Qwen3-VL.
 
-## Method
+## 🧩 Method
 
 GSTEP consists of three stages:
 
@@ -32,7 +36,7 @@ GSTEP consists of three stages:
 
 Unless otherwise specified, the paper uses `sigma_t=1.0` and `alpha=0.5` for all models, benchmarks, and retention ratios.
 
-## Supported Models
+## 🤖 Supported Models
 
 | Backbone | Selection space | Visual tokens passed to the LLM |
 | --- | --- | --- |
@@ -42,7 +46,7 @@ Unless otherwise specified, the paper uses `sigma_t=1.0` and `alpha=0.5` for all
 
 Pruning is applied only to video inputs. Image inputs are unchanged. The Qwen integrations prune during single-sample prefill and preserve the model's native serving embeddings, positional information, and aligned auxiliary streams.
 
-## Installation
+## 🛠️ Installation
 
 Clone the repository:
 
@@ -85,7 +89,7 @@ If FlashAttention-2 is unavailable, set `ATTN_IMPLEMENTATION=sdpa` when running 
 
 Dataset locations and Hugging Face settings can be supplied through shell environment variables or a repository-level `.env` file. See `.env.example` for the available entries, and never commit access tokens.
 
-## Evaluation
+## 📊 Evaluation
 
 `R_RATIO` denotes the visual-token **retention ratio**:
 
@@ -145,7 +149,7 @@ CUDA_VISIBLE_DEVICES=0,1 NUM_PROCESSES=2 \
 
 Set `LIMIT=1` for a short connectivity check. Evaluation results and console logs are written under `logs/`.
 
-## FPS Backends
+## ⚙️ FPS Backends
 
 The default `torch` backend implements density-guided FPS with standard PyTorch operations and is used for accuracy reproduction.
 
@@ -153,7 +157,7 @@ Set `GSTEP_FPS_BACKEND=auto` to use the CUDA extension when it is available and 
 
 Both backends implement the same selection rule. Near-tied scores can produce different retained indices because of floating-point execution order, so use the same backend when comparing exact benchmark results.
 
-## Efficiency
+## ⏱️ Efficiency
 
 The paper reports the following results on LLaVA-OneVision-7B and LongVideoBench using six NVIDIA A100 40GB GPUs and FlashAttention-2:
 
@@ -174,3 +178,16 @@ The script defaults to `TORCH_CUDA_ARCH_LIST=8.0` for A100 GPUs. Set the appropr
 ## Acknowledgments
 
 This codebase builds on [VidCom2](https://github.com/xuyang-liu16/VidCom2), [LLaVA-NeXT](https://github.com/LLaVA-VL/LLaVA-NeXT), and [LMMs-Eval](https://github.com/EvolvingLMMs-Lab/lmms-eval).
+
+## 📚 Citation
+
+If you find GSTEP useful in your research, please consider citing our paper:
+
+```bibtex
+@article{zhang2026gstep,
+  title={GSTEP: Global Spatio-Temporal Density-Driven Visual Token Pruning for Efficient Video Large Language Models},
+  author={Zhang, Mengjie and Zhu, Qihui and Zhang, Tao and Chen, Shuangwu and Qin, Huihuang and Guo, Yu and Ye, Shenghao and Wen, Zijian and Hou, Yunpeng and Jin, Dong and others},
+  journal={arXiv preprint arXiv:2608.03083},
+  year={2026}
+}
+```
